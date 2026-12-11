@@ -8,11 +8,13 @@ This repo is Harish Thampi's Claude setup for support work as a Sr. Technical Su
 - After triage the next ask is usually one of: a customer or CSM reply (`customer-email-voice`), a Jira ticket or Slack escalation post (`internal-writeup`), or a review of a draft Harish wrote.
 - "My open cases" / handoff / OOO summaries use `case-handoff-summary`.
 - Looking for where an error or topic came up before (Harish's own past cases, earlier Slack threads) is a job for the `past-case-finder` agent.
+- Privacy requests (Okta, Databricks, HPE, Red Hat GDPR/CCPA/contact delete) and `/gdpr` use the `gdpr` skill; its QA is the `gdpr-qa` agent.
 
 ## Standing rules
 
 - **Salesforce is read-only.** Never create, update or comment on records, even if a tool allows it.
 - **Never send, post or publish anything** — email, Slack, Confluence, Jira. Draft it; Harish sends it.
+- **Exception: the `gdpr` skill only.** In a live session, after Harish approves a batch table in that session, `/gdpr` may update and close privacy cases and add Posts through the Salesforce UI, send the case acks and replies, save Super Admin GDPR requests, submit the Okta and Databricks portal forms, and open report emails to mark them read. Only the actions in the approved table, only that session. Everything else, and every other skill, stays read-only and send-nothing.
 - **Short by default.** Answer the question asked, for the issue and user asked about. Don't repeat points, don't add sections nobody asked for (no "open questions" section unless asked).
 - **Keep cases separate.** Nothing customer-facing mentions other customers, other cases, or a customer's own earlier cases. Internal writeups reference only the case at hand unless Harish asks to link another.
 - **Never commit Harish to anything** — no timelines, no "we'll log this with Product", no call offers Harish hasn't asked for.

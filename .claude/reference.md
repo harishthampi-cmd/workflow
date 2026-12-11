@@ -45,6 +45,14 @@ Lookup facts gathered from past sessions. Verify anything that looks stale again
 - Other: `#releases`, `#qa`, `#mcp-core`, `#proj-public-api-documentation`, `#eng-matching-initiative`, `#eng-int-foundation`
 - Harish's Slack user Id: `U0C76U8TUKU`
 
+## Privacy requests (GDPR)
+
+- Skill `gdpr` (`/gdpr`) and agent `gdpr-qa`; settings and templates in `.claude/skills/gdpr/references/`.
+- Super Admin teams: Okta #200000163, Databricks #200000476, HPE #200000197. Red Hat: "#1 Backstory" (runbook) vs #200000400 (Confluence guide), unresolved.
+- Approved delegates: `AccountContactRole` with Role `GDPR Delegate Approved` (report "GDPR Approved Delegates", `00O1K000009Nvk0`). No HPE delegate as of Dec 2026.
+- Tracker sheet: "GDPR Request Tracker" `1YVPtdtwxulZlgqkQw0xl5rmdd0kBkGT0nlV4n-IEEkU`.
+- Confluence: "GDPR TS Request Handling Guide" (page 59722235911).
+
 ## Jira
 
 No Jira tool is connected — drafts only. Projects seen: `BUG` (bug triage), `FORECAST`, `APEX`, `ENG`, `DOCR`. Component used for EDB issues: "EDB & Metrics".

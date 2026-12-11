@@ -1,0 +1,140 @@
+# Requester settings and templates
+
+Source: the GDPR runbook by David Depman (Dec 2026) and the Confluence "GDPR TS Request Handling Guide" (v4). Check the exact Team in Super Admin before every save: a search for "HPE" alone returns five teams.
+
+## At a glance
+
+| | Okta | Databricks | HPE | Red Hat |
+|---|---|---|---|---|
+| Case subject | "Okta: Processor Request <uuid>" | "Global Privacy Rights Processor Request", "CPRA Processor Request" (sender dsr-noreply@databricks.com) | HPE privacy form text ("Delete My Information") | "Contact delete" |
+| Super Admin Team | #200000163 Okta_excustomer | #200000476 Databricks Production | #200000197 HPE | **Open decision 1:** "#1 Backstory" (runbook) vs #200000400 (Confluence guide). On hold. |
+| Salesforce Account | Okta | Databricks | HPE | Red Hat |
+| Type | Task | Task | Task | Task |
+| Product Area | GDPR Compliance | "CPRA Processor Request" = CCPA Compliance; all others GDPR Compliance | GDPR Compliance | Not decided |
+| Data subject from | Portal `.json` | Portal `.json` | Form fields in the case | Email list in the case |
+| Response channel | Okta portal (DataGrail) | Databricks portal (DataGrail) | Reply on the case email | Reply on the case email |
+| Post on the case | Yes | Yes | Yes | **No** |
+| Super Admin runs | One | One | One | The identical delete **twice** |
+| Delegate check | No (portal) | No (portal) | Yes (none approved today: open decision 8) | Yes |
+
+Portal hosts: `preferences.okta.com`, `privacypreferences.databricks.com`. The portal URL is `https://<host>/outbound/<request uuid>/<second id>`; append `.json` for the data. 200 = open, 400 = completed, withdrawn or expired.
+
+## Acknowledgment (all requesters; Red Hat: Harish sends it)
+
+From the case email composer, as a reply with the original quoted below. Three paragraphs:
+
+```text
+Received.
+
+This request is being processed.
+
+Thank you.
+```
+
+HTML: `<p>Received.</p><p>This request is being processed.</p><p>Thank you.</p>`. No sentence about HPE comments.
+
+Open: whether Okta and Databricks get an ack (decision 2), and the From address, support@people.ai or support@backstory.ai (decision 4). The runbook used support@people.ai for Okta and support@backstory.ai for HPE and Databricks, with Bcc to the owner.
+
+## Super Admin record
+
+app.people.ai/superadmin/gdprrequest/ → More > GDPR requests > Create > Create New Record.
+
+- **Team:** per the table above.
+- **Request Type:** delete, or information.
+- **Emails:** real emails, comma separated.
+- **Ticket Number:** case numbers without leading zeros, comma and space separated, same order as the emails. Max 50 characters (7 tickets).
+- **Date Requested:** leave the default.
+- "Save and Add Another" keeps Team and Request Type filled.
+
+## DataGrail portal form (Okta, Databricks)
+
+Field names (runbook): never write to the hidden `kind` input or the hidden textarea holding "x".
+- Radio `input[name=confirmation]`:
+  - deletion: `0` = "No, we do not hold personal data about the data subject"; `true` = "Yes, we have deleted any applicable data belonging to the data subject"; `false` = "No, we could not delete data" (often preselected: always set the radio explicitly).
+  - access: `true` = "Yes, we do hold personal data" (preselected); `false` = "No, we do not hold personal data".
+- `input[name=email]` Your Email Address: the case owner's own Backstory work email.
+- `textarea[name=notes]`: template below.
+- `input[name=perjury_confirmation]`: the declaration. This is a legal certification.
+- React inputs need the native value setter plus `input` and `change` events. Read each field back by name and check the screenshot; never trust the setter.
+- Success page: "Request submitted. Thank you for completing this request." Keep its screenshot: a completed ticket can't be viewed again.
+
+### Notes, no data
+
+```text
+Data Subject: <masked email>
+
+Our investigation regarding the above data subject shows we had no data for this data subject.
+
+Our investigation is complete.
+
+Please let us know if you have any questions.
+```
+
+### Notes, data deleted
+
+```text
+Data Subject: <masked email>
+
+Our investigation regarding the above data subject shows we had data for this data subject and it has been deleted.
+
+Our investigation is complete.
+
+Please let us know if you have any questions.
+```
+
+## HPE reply (case email, Reply All)
+
+No data:
+
+```text
+Data Subject: <masked email>
+
+Our investigation regarding the above data subject shows we had no data for this data subject.
+
+Our investigation is complete.
+
+Please let us know if you have any questions.
+
+Best regards,
+People.ai Support
+support@people.ai
+```
+
+Data deleted: the data-deleted Notes text above. Whether it carries the signature is undecided: ask Harish.
+
+Composer: Return Return for a blank line; click the blank first line before typing; never use ctrl+Home. Before editing, check the draft isn't already sent (EmailMessage Status 3 = sent, 5 = draft).
+
+## Red Hat reply (on hold)
+
+Use the **second** run's report (all zeros), as a real HTML table (`border="1" cellpadding="5" cellspacing="0"`, bold header, masked emails, name/title/phone fields "None", Total row), set through the composer's CKEditor (`CKEDITOR.instances.editor.setData(html)` in the "CK Editor Container" iframe). Body above the table:
+
+```text
+We have completed our work. No activities exist for any User in the list you sent.
+
+Thanks,
+
+<case owner's first name>
+```
+
+Not GDPR wording. No Post on the case.
+
+## Post (Okta, Databricks, HPE)
+
+Post tab, visibility People.ai Only, three lines from the report row:
+
+```text
+<masked email>
+| None | None | None | None | None | None | None | <emails> | <meetings> | <calls> |
+<hash>
+```
+
+Reminder or duplicate with an unavailable ticket: `This Ticket is not accessible.`
+
+## Salesforce UI notes (runbook lessons)
+
+- Use element lookups, never screen coordinates: the window size changes between pages.
+- Wait for the case page to finish loading before clicking the Post tab, or a stray email draft opens. Discard it (trash icon > Discard) and confirm no draft remains.
+- Close: path "Closed" > "Select Closed Status" > set the select to Closed (dispatch `change`) > Save. The list view can't close cases in bulk.
+- Account is set on the case page (Account Details > Search Accounts; click the result straight away).
+- Batches of about 5 cases per browser pass; larger ones have timed out.
+- Verify Posts with `SELECT Parent.CaseNumber, Type, CreatedDate FROM CaseFeed WHERE Type = 'TextPost' AND Parent.CaseNumber IN (...)`.

@@ -1,0 +1,49 @@
+# GDPR Request Tracker
+
+Google Sheet "GDPR Request Tracker", ID `1YVPtdtwxulZlgqkQw0xl5rmdd0kBkGT0nlV4n-IEEkU`, time zone America/New_York. Read and write it with the Google Sheets connector.
+
+## When a row is written
+
+- Right after **each Super Admin save** (one row per case in that save), or
+- When a case needs Harish's decision (Status **Needs decision**).
+
+No row is written for a case that was only looked at.
+
+## Requests tab (A–L)
+
+| Col | Field | Notes |
+|---|---|---|
+| A | Request ID | Portal uuid; HPE and Red Hat: the case number |
+| B | Case number | 8 digits, text |
+| C | Requester | Okta, Databricks, HPE, Red Hat |
+| D | Team | Super Admin team number, text |
+| E | Type | delete, information |
+| F | Deadline | yyyy-mm-dd |
+| G | Run requested on | yyyy-mm-dd |
+| H | Status | see below |
+| I | Decision | Harish fills it for Needs decision rows |
+| J | Last updated (ET) | |
+| K | Note | Reason, outcome, "Reassigned to <name>, <date>". **Never an email or a name of a data subject.** |
+| L | Email hash (SHA-256) | Of the lowercased, trimmed email: `printf '%s' "<email>" \| sha256sum` |
+
+### Status values (Lists tab, column A)
+
+Run requested · Run 2 requested · Report received · Responded · Closed · Failed · Escalated · Needs decision
+
+### Decision values (Lists tab, column F)
+
+Close as not accessible · Run deletion anyway · I'll handle it
+
+A Needs decision case appears in the push summary every morning until Harish picks a Decision here or decides in a live session. "I'll handle it" removes it from all batches.
+
+## Daily log tab (A–K)
+
+Date · Case number · Request ID · Requester · Team · Type · Outcome · QA result · QA reason · Approved by · Email hash
+
+- One row per case per day it was worked.
+- Outcome values: No data held, Data deleted, Ticket not accessible, Failed.
+- QA result: Pass, Fail, or blank when a check can't run yet (e.g. report pending). QA results are written by the processor from the `gdpr-qa` report; the QA agent itself writes nothing.
+
+## Evidence
+
+Form and confirmation screenshots go to a restricted Drive folder (location: open decision 6). Never into the sheet, the repo, Slack or a notification.
