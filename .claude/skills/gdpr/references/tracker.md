@@ -15,7 +15,7 @@ No row is written for a case that was only looked at.
 |---|---|---|
 | A | Request ID | Portal uuid; HPE and Red Hat: the case number |
 | B | Case number | 8 digits, text |
-| C | Requester | Okta, Databricks, HPE, Red Hat |
+| C | Requester | Okta, Databricks, HPE, Red Hat; blank for an "other requester" case (the Account goes in the Note) |
 | D | Team | Super Admin team number, text |
 | E | Type | delete, information |
 | F | Deadline | yyyy-mm-dd |
