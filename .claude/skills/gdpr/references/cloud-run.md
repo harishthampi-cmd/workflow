@@ -20,7 +20,7 @@ Do steps 1, 2, 3 and 5, build the Batch A, B and C tables, run the gdpr-qa agent
 2. Step 5 (reports) for rows already saved.
 3. Builds the Batch A, B and C tables and shows them in full in the session (masked emails only), so Harish can read them from the push on his phone.
 4. Runs `gdpr-qa` on the previous business day's cases; writes the results to the daily log.
-5. Updates the tracker (Needs decision rows, Report received).
+5. Updates the tracker (Needs decision rows, Report received). Rows Harish has decided are listed in the batch they lead to, marked "decided"; the cloud run doesn't act on them.
 6. Ends with the push summary line (see SKILL.md).
 
 The live session rebuilds the tables from fresh data before asking for approval: it never acts on the morning's tables.

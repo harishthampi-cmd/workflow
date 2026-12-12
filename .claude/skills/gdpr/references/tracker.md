@@ -30,11 +30,33 @@ No row is written for a case that was only looked at.
 
 Run requested · Run 2 requested · Report received · Responded · Closed · Failed · Escalated · Needs decision
 
-### Decision values (Lists tab, column F)
+### Decisions (Lists tab, column F)
 
 Close as not accessible · Run deletion anyway · I'll handle it
 
-A Needs decision case appears in the push summary every morning until Harish picks a Decision here or decides in a live session. "I'll handle it" removes it from all batches.
+A Needs decision case appears in the push summary every morning until Harish picks a Decision here or decides in a live session. Setting a Decision doesn't act by itself: the next run reads it (SKILL.md step 1, item 8). To act the same day, set it and run `/gdpr <case number>`; otherwise the 8:44 run lists the case as ready and the next live `/gdpr` acts on it, after Harish approves the batch.
+
+| Decision | Leads to |
+|---|---|
+| Close as not accessible | Batch C: Post "This Ticket is not accessible.", close |
+| Run deletion anyway | Back to step 2 with the held check overruled; continues as the type it arrived as |
+| I'll handle it | Out of every batch and the push; Note "Harish handling, <date>" |
+
+Which Decisions are allowed depends on why the row was held (the reason is in the Note):
+
+| Held because | Allowed |
+|---|---|
+| Portal 400 on a new case (cases B, C) | All three |
+| Portal 400 after Super Admin was saved (case E) | Close as not accessible, I'll handle it |
+| Anomaly check failed | Run deletion anyway, I'll handle it |
+| Delegate check failed (incl. HPE with no delegate, open decision 8) | Run deletion anyway, I'll handle it |
+| Report didn't match (step 5) | I'll handle it |
+| Red Hat on hold (open decision 1) | I'll handle it |
+| Other requester | I'll handle it (the agent never works these, hard rule 8) |
+
+Every Needs decision Note starts with the hold reason as written in the first column above (e.g. "Anomaly check failed: …"), so a run can tell which Decisions are allowed.
+
+Any other Decision keeps the row as Needs decision and is named in the push.
 
 ## Daily log tab (A–K)
 
