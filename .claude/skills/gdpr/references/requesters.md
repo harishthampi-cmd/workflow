@@ -11,7 +11,7 @@ Source: the GDPR runbook by David Depman (Dec 2026) and the Confluence "GDPR TS 
 | Super Admin Team | #200000163 Okta_excustomer | #200000476 Databricks Production | #200000197 HPE | **Open decision 1:** "#1 Backstory" (runbook) vs #200000400 (Confluence guide). On hold. |
 | Salesforce Account | Okta | Databricks | HPE | Red Hat |
 | Type | Task | Task | Task | Task |
-| Product Area | GDPR Compliance | "CPRA Processor Request" = CCPA Compliance; "US Standard Policy Processor Request" not decided (ask in Batch A); all others GDPR Compliance | GDPR Compliance | Not decided |
+| Product Area | GDPR Compliance | "CPRA Processor Request" = CCPA Compliance; all others GDPR Compliance, including "US Standard Policy Processor Request" (83 of 87 past cases, Salesforce, Dec 2026) | GDPR Compliance | Not decided |
 | Data subject from | Portal `.json` | Portal `.json` | Form fields in the case | Email list in the case |
 | Response channel | Okta portal (DataGrail) | Databricks portal (DataGrail) | Reply on the case email | Reply on the case email |
 | Post on the case | Yes | Yes | Yes | **No** |
