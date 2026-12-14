@@ -53,6 +53,7 @@ Which Decisions are allowed depends on why the row was held (the reason is in th
 | Report didn't match (step 5) | I'll handle it |
 | Red Hat on hold (open decision 1) | I'll handle it |
 | Other requester | I'll handle it (the agent never works these, hard rule 8) |
+| Reply to an earlier request | I'll handle it |
 
 Every Needs decision Note starts with the hold reason as written in the first column above (e.g. "Anomaly check failed: …"), so a run can tell which Decisions are allowed.
 

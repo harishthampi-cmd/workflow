@@ -6,16 +6,19 @@ Source: the GDPR runbook by David Depman (Dec 2026) and the Confluence "GDPR TS 
 
 | | Okta | Databricks | HPE | Red Hat |
 |---|---|---|---|---|
-| Case subject | "Okta: Processor Request <uuid>" | "Global Privacy Rights Processor Request", "CPRA Processor Request" (sender dsr-noreply@databricks.com) | HPE privacy form text ("Delete My Information") | "Contact delete" |
+| How to recognise | Sender privacy@okta.com, portal link on `preferences.okta.com` | Sender dsr-noreply@databricks.com, portal link on `privacypreferences.databricks.com` | HPE privacy form text ("Delete My Information") | "Contact delete" |
+| Subjects seen | "Okta: Processor Request <uuid>"; also "GDPR Processor Request <uuid>" | "Global Privacy Rights Processor Request", "CPRA Processor Request", "GDPR Processor Request", "US Standard Policy Processor Request", each with `<uuid>` | (see SKILL.md step 1) | "Contact delete" |
 | Super Admin Team | #200000163 Okta_excustomer | #200000476 Databricks Production | #200000197 HPE | **Open decision 1:** "#1 Backstory" (runbook) vs #200000400 (Confluence guide). On hold. |
 | Salesforce Account | Okta | Databricks | HPE | Red Hat |
 | Type | Task | Task | Task | Task |
-| Product Area | GDPR Compliance | "CPRA Processor Request" = CCPA Compliance; all others GDPR Compliance | GDPR Compliance | Not decided |
+| Product Area | GDPR Compliance | "CPRA Processor Request" = CCPA Compliance; "US Standard Policy Processor Request" not decided (ask in Batch A); all others GDPR Compliance | GDPR Compliance | Not decided |
 | Data subject from | Portal `.json` | Portal `.json` | Form fields in the case | Email list in the case |
 | Response channel | Okta portal (DataGrail) | Databricks portal (DataGrail) | Reply on the case email | Reply on the case email |
 | Post on the case | Yes | Yes | Yes | **No** |
 | Super Admin runs | One | One | One | The identical delete **twice** |
 | Delegate check | No (portal) | No (portal) | Yes (none approved today: open decision 8) | Yes |
+
+**Okta vs Databricks is decided by sender and portal host, never by subject.** "GDPR Processor Request" comes from both, and many processor-request cases have no Account. The sender is the case's Supplied Email (or the first incoming EmailMessage); the portal host is in the link in the case text. If the two disagree, or a processor-request subject has neither, treat the case as an other requester (Needs decision). A "Reminder: " prefix doesn't change the requester.
 
 Portal hosts: `preferences.okta.com`, `privacypreferences.databricks.com`. The portal URL is `https://<host>/outbound/<request uuid>/<second id>`; append `.json` for the data. 200 = open, 400 = completed, withdrawn or expired.
 
