@@ -13,7 +13,7 @@ No row is written for a case that was only looked at.
 
 | Col | Field | Notes |
 |---|---|---|
-| A | Request ID | Portal uuid; HPE and Red Hat: the case number |
+| A | Request ID | Okta, Databricks: portal uuid. HPE: the 8-character ID after "Request ID:" in the subject (trim spaces); the case number if the subject has none. Red Hat: the case number |
 | B | Case number | 8 digits, text |
 | C | Requester | Okta, Databricks, HPE, Red Hat; blank for an "other requester" case (the Account goes in the Note) |
 | D | Team | Super Admin team number, text |

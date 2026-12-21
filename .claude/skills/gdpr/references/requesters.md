@@ -6,8 +6,8 @@ Source: the GDPR runbook by David Depman (Dec 2026) and the Confluence "GDPR TS 
 
 | | Okta | Databricks | HPE | Red Hat |
 |---|---|---|---|---|
-| How to recognise | Sender privacy@okta.com, portal link on `preferences.okta.com` | Sender dsr-noreply@databricks.com, portal link on `privacypreferences.databricks.com` | HPE privacy form text ("Delete My Information") | "Contact delete" |
-| Subjects seen | "Okta: Processor Request <uuid>"; also "GDPR Processor Request <uuid>" | "Global Privacy Rights Processor Request", "CPRA Processor Request", "GDPR Processor Request", "US Standard Policy Processor Request", each with `<uuid>` | (see SKILL.md step 1) | "Contact delete" |
+| How to recognise | Sender privacy@okta.com, portal link on `preferences.okta.com` | Sender dsr-noreply@databricks.com, portal link on `privacypreferences.databricks.com` | Sender on hpe.com, subject "TIME SENSITIVE: Customer Removal from People Ai System Request ID: <8 hex>"; or HPE privacy form text ("Delete My Information") | "Contact delete" |
+| Subjects seen | "Okta: Processor Request <uuid>"; also "GDPR Processor Request <uuid>" | "Global Privacy Rights Processor Request", "CPRA Processor Request", "GDPR Processor Request", "US Standard Policy Processor Request", each with `<uuid>` | "TIME SENSITIVE: Customer Removal from People Ai System Request ID: <8 hex>" (63 cases in the 60 days to 21 Dec 2026, all from one hpe.com sender; some have two spaces before the ID) | "Contact delete" |
 | Super Admin Team | #200000163 Okta_excustomer | #200000476 Databricks Production | #200000197 HPE | **Open decision 1:** "#1 Backstory" (runbook) vs #200000400 (Confluence guide). On hold. |
 | Salesforce Account | Okta | Databricks | HPE | Red Hat |
 | Type | Task | Task | Task | Task |
