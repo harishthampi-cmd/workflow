@@ -49,9 +49,8 @@ Which Decisions are allowed depends on why the row was held (the reason is in th
 | Portal 400 on a new case (cases B, C) | All three |
 | Portal 400 after Super Admin was saved (case E) | Close as not accessible, I'll handle it |
 | Anomaly check failed | Run deletion anyway, I'll handle it |
-| Delegate check failed (incl. HPE with no delegate, open decision 8) | Run deletion anyway, I'll handle it |
+| Delegate check failed (new or unknown sender, other domain, or made for someone else) | Run deletion anyway, I'll handle it |
 | Report didn't match (step 5) | I'll handle it |
-| Red Hat on hold (open decision 1) | I'll handle it |
 | Other requester | I'll handle it (the agent never works these, hard rule 8) |
 | Reply to an earlier request | I'll handle it |
 

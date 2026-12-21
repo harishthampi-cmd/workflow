@@ -8,15 +8,15 @@ Source: the GDPR runbook by David Depman (Dec 2026) and the Confluence "GDPR TS 
 |---|---|---|---|---|
 | How to recognise | Sender privacy@okta.com, portal link on `preferences.okta.com` | Sender dsr-noreply@databricks.com, portal link on `privacypreferences.databricks.com` | Sender on hpe.com, subject "TIME SENSITIVE: Customer Removal from People Ai System Request ID: <8 hex>"; or HPE privacy form text ("Delete My Information") | "Contact delete" |
 | Subjects seen | "Okta: Processor Request <uuid>"; also "GDPR Processor Request <uuid>" | "Global Privacy Rights Processor Request", "CPRA Processor Request", "GDPR Processor Request", "US Standard Policy Processor Request", each with `<uuid>` | "TIME SENSITIVE: Customer Removal from People Ai System Request ID: <8 hex>" (63 cases in the 60 days to 21 Dec 2026, all from one hpe.com sender; some have two spaces before the ID) | "Contact delete" |
-| Super Admin Team | #200000163 Okta_excustomer | #200000476 Databricks Production | #200000197 HPE | **Open decision 1:** "#1 Backstory" (runbook) vs #200000400 (Confluence guide). On hold. |
+| Super Admin Team | #200000163 Okta_excustomer | #200000476 Databricks Production | #200000197 HPE | #200000400 Red Hat (team, Dec 2026: the runbook's "#1 Backstory" was an error) |
 | Salesforce Account | Okta | Databricks | HPE | Red Hat |
 | Type | Task | Task | Task | Task |
 | Product Area | GDPR Compliance | "CPRA Processor Request" = CCPA Compliance; all others GDPR Compliance, including "US Standard Policy Processor Request" (83 of 87 past cases, Salesforce, Dec 2026) | GDPR Compliance | Not decided |
 | Data subject from | Portal `.json` | Portal `.json` | Form fields in the case | Email list in the case |
 | Response channel | Okta portal (DataGrail) | Databricks portal (DataGrail) | Reply on the case email | Reply on the case email |
 | Post on the case | Yes | Yes | Yes | **No** |
-| Super Admin runs | One | One | One | The identical delete **twice** |
-| Delegate check | No (portal) | No (portal) | Yes (none approved today: open decision 8) | Yes |
+| Super Admin runs | One | One | One | One |
+| Delegate check | No (portal) | No (portal) | Soft: approved delegate or known hpe.com sender (SKILL.md step 3) | Soft: approved delegate or known redhat.com sender |
 
 **Okta vs Databricks is decided by sender and portal host, never by subject.** "GDPR Processor Request" comes from both, and many processor-request cases have no Account. The sender is the case's Supplied Email (or the first incoming EmailMessage); the portal host is in the link in the case text. If the two disagree, or a processor-request subject has neither, treat the case as an other requester (Needs decision). A "Reminder: " prefix doesn't change the requester.
 
@@ -107,9 +107,9 @@ Data deleted: the data-deleted Notes text above. Whether it carries the signatur
 
 Composer: Return Return for a blank line; click the blank first line before typing; never use ctrl+Home. Before editing, check the draft isn't already sent (EmailMessage Status 3 = sent, 5 = draft).
 
-## Red Hat reply (on hold)
+## Red Hat reply
 
-Use the **second** run's report (all zeros), as a real HTML table (`border="1" cellpadding="5" cellspacing="0"`, bold header, masked emails, name/title/phone fields "None", Total row), set through the composer's CKEditor (`CKEDITOR.instances.editor.setData(html)` in the "CK Editor Container" iframe). Body above the table:
+Use the run's report, as a real HTML table (`border="1" cellpadding="5" cellspacing="0"`, bold header, masked emails, name/title/phone fields "None", Total row), set through the composer's CKEditor (`CKEDITOR.instances.editor.setData(html)` in the "CK Editor Container" iframe). Body above the table:
 
 ```text
 We have completed our work. No activities exist for any User in the list you sent.
@@ -119,7 +119,7 @@ Thanks,
 <case owner's first name>
 ```
 
-Not GDPR wording. No Post on the case.
+Not GDPR wording. No Post on the case. This body is for an all-zero report; if any count is above 0, don't draft it: show the report in Batch B and ask Harish for the wording.
 
 ## Post (Okta, Databricks, HPE)
 

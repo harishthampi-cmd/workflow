@@ -20,7 +20,7 @@ Reference values (teams, accounts, templates): `.claude/skills/gdpr/references/r
 | 2 | Emails and type in the Super Admin row match the source | Hash of the email from the portal `.json` (while still open), HPE form or Red Hat email vs the tracker hash; type vs `request_kind` or form |
 | 3 | Reply went through the right channel | Portal for Okta and Databricks (no outgoing case email needed); case email for HPE and Red Hat (EmailMessage, Incoming = false, Status 3) |
 | 4 | Outcome matches the report | Report row counts: all 0 = No data held; any above 0 = Data deleted. Compare with the tracker Note, the Post and the reply or Notes text |
-| 5 | Red Hat second run all zeros | Second report for the same case, all counts 0 |
+| 5 | Red Hat ran once, in the right team | Exactly one report for the case, team 200000400 |
 | 6 | Done before the deadline | Responded date vs tracker Deadline |
 | 7 | Approval recorded before the action; screenshot exists | Daily log "Approved by" is filled; evidence folder has the case's screenshots |
 | 8 | Closed correctly | `IsClosed = true`, Account = requester, Type = Task, Product Area per `requesters.md`; exactly one TextPost in CaseFeed (none for Red Hat) |
