@@ -103,7 +103,7 @@ A failed check writes a **Needs decision** tracker row and holds the case. The N
    1. Questions or side requests.
    2. Conditions or "confirm before deleting".
    3. Type mismatch between subject, form fields and body.
-   4. Content about systems that aren't ours.
+   4. Content about systems that aren't ours. This includes Okta requests whose text is about the person's Auth0 or Okta account: keep holding them (Harish, Dec 2026), with the text quoted in the Note, so the engineer reads each one and picks the Decision.
    5. Requester differs from data subject, several subjects, or an email that differs from the portal or form.
    6. Missing or odd data: no email, typos, unusual domain.
    7. Duplicates in the batch or an earlier case for the same email (compare hashes).
