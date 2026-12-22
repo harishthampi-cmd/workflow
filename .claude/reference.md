@@ -49,7 +49,7 @@ Lookup facts gathered from past sessions. Verify anything that looks stale again
 
 - Skill `gdpr` (`/gdpr`) and agent `gdpr-qa`; settings and templates in `.claude/skills/gdpr/references/`.
 - Super Admin teams: Okta #200000163, Databricks #200000476, HPE #200000197, Red Hat #200000400 (the runbook's "#1 Backstory" was an error, Dec 2026).
-- Approved delegates: `AccountContactRole` with Role `GDPR Delegate Approved` (report "GDPR Approved Delegates", `00O1K000009Nvk0`). No HPE delegate as of Dec 2026; the delegate check is a soft check (known sender on the requester's domain passes).
+- Approved delegates: `AccountContactRole` with Role `GDPR Delegate Approved` (report "GDPR Approved Delegates", `00O1K000009Nvk0`). No HPE delegate as of Dec 2026; the gdpr agent does no sender check (team decision, Dec 2026).
 - Tracker sheet: "GDPR Request Tracker" `1YVPtdtwxulZlgqkQw0xl5rmdd0kBkGT0nlV4n-IEEkU`.
 - Confluence: "GDPR TS Request Handling Guide" (page 59722235911).
 

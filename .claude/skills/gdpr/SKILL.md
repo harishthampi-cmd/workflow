@@ -104,7 +104,7 @@ A failed check writes a **Needs decision** tracker row and holds the case. The N
    2. Conditions or "confirm before deleting".
    3. Type mismatch between subject, form fields and body. For HPE, a delete instruction in the request text overrides the form's Type of Request (step 2 table): that is not a mismatch, but it is recorded in the Note.
    4. Content about systems that aren't ours. This includes Okta requests whose text is about the person's Auth0 or Okta account: keep holding them (Harish, Dec 2026), with the text quoted in the Note, so the engineer reads each one and picks the Decision.
-   5. Requester differs from data subject, several subjects, or an email that differs from the portal or form.
+   5. A request made for someone else without authorization (e.g. "on behalf of my colleague"), several data subjects where one is expected, or an email that differs from the portal or form. A customer (Okta, Databricks, HPE, Red Hat) submitting for its own contacts is normal, not this.
    6. Missing or odd data: no email, typos, unusual domain.
    7. Duplicates in the batch or an earlier case for the same email (compare hashes).
    8. Unusual deadline or urgent wording.
@@ -113,11 +113,7 @@ A failed check writes a **Needs decision** tracker row and holds the case. The N
    11. Later mismatches: mask doesn't fit, counts disagree, row doesn't match its case.
 
    **HPE comments (David's ruling of 2026-12-02, confirmed by Harish 2026-12-22):** the Comment section on HPE forms is HPE's responsibility. Ignore it unless it names People.ai or Backstory, asks us a question, instructs us, or asks for something only we can do.
-2. **Delegate check (email requesters: HPE, Red Hat). A soft check** (team, Dec 2026: requests are fulfilled unless someone asks for another person's data without authorization; HPE and Red Hat always write from the same known people). The sender passes if either:
-   - it is an approved delegate: an `AccountContactRole` with `Role = 'GDPR Delegate Approved'` on the requester's account (the list behind report "GDPR Approved Delegates", `00O1K000009Nvk0`; its description says "GDPR Contact Approved" but the data uses "GDPR Delegate Approved"), compared with `Contact.Email`; or
-   - it is a **known sender**: on the requester's own domain (HPE: hpe.com; Red Hat: redhat.com) **and** the same address is the Supplied Email of at least one earlier **closed** case of that requester (same subject pattern).
-
-   Hold as Needs decision ("Delegate check failed: …") only a new or unknown sender, a sender on another domain, or a request that says it is made for someone else without that person's or the requester's authorization. Never print the delegate or sender emails.
+2. **No sender (delegate) check.** Team decision (meeting, Dec 2026, Danish): verifying the designated requester is a soft check, deletion requests are fulfilled, and HPE and Red Hat always write from the same known people. The agent doesn't hold a case for who sent it. The one exception the team named, a request made for someone else without authorization, is caught by anomaly point 5.
 3. **Requester check.** Only the four requesters.
 
 ### Step 4. Batch A: ack, case fields, Super Admin

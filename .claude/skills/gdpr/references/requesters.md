@@ -17,7 +17,7 @@ Source: the GDPR runbook by David Depman (Dec 2026) and the Confluence "GDPR TS 
 | Response channel | Okta portal (DataGrail) | Databricks portal (DataGrail) | Reply on the case email | Reply on the case email |
 | Post on the case | Yes | Yes | Yes | **No** |
 | Super Admin runs | One | One | One | One |
-| Delegate check | No (portal) | No (portal) | Soft: approved delegate or known hpe.com sender (SKILL.md step 3) | Soft: approved delegate or known redhat.com sender |
+| Sender check | No | No | No (team decision, Dec 2026) | No (team decision, Dec 2026) |
 
 **Okta vs Databricks is decided by sender and portal host, never by subject.** "GDPR Processor Request" comes from both, and many processor-request cases have no Account. The sender is the case's Supplied Email (or the first incoming EmailMessage); the portal host is in the link in the case text. If the two disagree, or a processor-request subject has neither, treat the case as an other requester (Needs decision). A "Reminder: " prefix doesn't change the requester.
 
