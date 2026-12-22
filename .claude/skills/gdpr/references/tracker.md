@@ -48,7 +48,7 @@ Which Decisions are allowed depends on why the row was held (the reason is in th
 |---|---|
 | Portal 400 on a new case (cases B, C) | All three |
 | Portal 400 after Super Admin was saved (case E) | Close as not accessible, I'll handle it |
-| Anomaly check failed | Run deletion anyway, I'll handle it |
+| Anomaly check failed | All three (Close as not accessible for spam, tests or requests that turn out not to be real; Harish, 2026-12-22) |
 | Report didn't match (step 5) | I'll handle it |
 | Other requester | I'll handle it (the agent never works these, hard rule 8; confirmed by Harish 2026-12-22: about 79 real requests since mid-2024, mostly to Backstory itself via OneTrust, the website form or staff forwards, with no single team to run in) |
 | Reply to an earlier request | I'll handle it |
