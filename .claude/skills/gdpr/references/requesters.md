@@ -22,9 +22,9 @@ Source: the GDPR runbook by David Depman (Dec 2026) and the Confluence "GDPR TS 
 
 Portal hosts: `preferences.okta.com`, `privacypreferences.databricks.com`. The portal URL is `https://<host>/outbound/<request uuid>/<second id>`; append `.json` for the data. 200 = open, 400 = completed, withdrawn or expired.
 
-## Acknowledgment (all requesters; Red Hat: Harish sends it)
+## Acknowledgment (HPE and Red Hat only)
 
-From the case email composer, as a reply with the original quoted below. Three paragraphs:
+From the case email composer, as a reply with the original quoted below, From **support@backstory.ai**, Bcc the case owner. Three paragraphs:
 
 ```text
 Received.
@@ -36,7 +36,7 @@ Thank you.
 
 HTML: `<p>Received.</p><p>This request is being processed.</p><p>Thank you.</p>`. No sentence about HPE comments.
 
-Open: whether Okta and Databricks get an ack (decision 2), and the From address, support@people.ai or support@backstory.ai (decision 4). The runbook used support@people.ai for Okta and support@backstory.ai for HPE and Databricks, with Bcc to the owner.
+**Okta and Databricks get no ack.** Source of truth: the Confluence "GDPR TS Request Handling Guide" (v4), which answers them in their portal only, never by replying on the case, and has no ack step (decided by Harish, Dec 2026). They already get Salesforce's automatic "Backstory Case #…" email when the case opens. The runbook's "ack always first" is not followed for them. From address: all outgoing privacy emails in 2026 were sent from support@backstory.ai (Salesforce).
 
 ## Super Admin record
 
