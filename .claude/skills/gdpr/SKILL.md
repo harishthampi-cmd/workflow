@@ -128,7 +128,7 @@ Build one table, one line per case that passed step 3:
 
 - **Ack: HPE and Red Hat only**, first, before Super Admin: the three-paragraph body in `references/requesters.md`, from the case email composer, From support@backstory.ai, Bcc the case owner. **No ack for Okta or Databricks:** the Confluence "GDPR TS Request Handling Guide" answers them in their portal only, never on the case (Harish, Dec 2026; the guide is the source of truth over the runbook's "ack always first"). Their Ack? column reads "No (portal)".
 - **Case fields:** Account = requester, Type = Task, Product Area per requester (Databricks "CPRA Processor Request" = CCPA Compliance). Status In Progress: HPE and Red Hat only after the ack shows as sent (EmailMessage Status 3); Okta and Databricks right after the field update.
-- **Super Admin rows:** group by team and type. Ticket Number = case numbers without leading zeros, comma and space separated, in the same order as the emails. **At most 50 characters: 7 tickets per row**; the eighth starts a new row. Red Hat: one row, team #200000400 Red Hat; its Product Area isn't decided yet, so ask Harish in Batch A.
+- **Super Admin rows:** group by team and type. Ticket Number = case numbers without leading zeros, comma and space separated, in the same order as the emails. **At most 50 characters: 7 tickets per row**; the eighth starts a new row. Red Hat: one row, team #200000400 Red Hat.
 - Show the filled form screenshot for each row before save.
 
 Ask: "Approve Batch A (<n> acks, <n> case updates, <n> Super Admin rows covering <n> cases)?" with options Approve all / Approve all except … / Don't approve.

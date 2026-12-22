@@ -11,7 +11,7 @@ Source: the GDPR runbook by David Depman (Dec 2026) and the Confluence "GDPR TS 
 | Super Admin Team | #200000163 Okta_excustomer | #200000476 Databricks Production | #200000197 HPE | #200000400 Red Hat (team, Dec 2026: the runbook's "#1 Backstory" was an error) |
 | Salesforce Account | Okta | Databricks | HPE | Red Hat |
 | Type | Task | Task | Task | Task |
-| Product Area | GDPR Compliance | "CPRA Processor Request" = CCPA Compliance; all others GDPR Compliance, including "US Standard Policy Processor Request" (83 of 87 past cases, Salesforce, Dec 2026) | GDPR Compliance | Not decided |
+| Product Area | GDPR Compliance | "CPRA Processor Request" = CCPA Compliance; all others GDPR Compliance, including "US Standard Policy Processor Request" (83 of 87 past cases, Salesforce, Dec 2026) | GDPR Compliance | GDPR Compliance (34 of 36 past cases; Confluence guide step 1; Harish, Dec 2026) |
 | Data subject from | Portal `.json` | Portal `.json` | Form fields in the case | Email list in the case |
 | Request type from | Portal `request_kind` | Portal `request_kind` | **Delete** if the request text says to search and remove/delete (note the override in the tracker); otherwise the form's Type of Request | Delete ("Contact delete") |
 | Response channel | Okta portal (DataGrail) | Databricks portal (DataGrail) | Reply on the case email | Reply on the case email |
