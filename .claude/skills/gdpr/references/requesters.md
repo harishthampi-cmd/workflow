@@ -13,6 +13,7 @@ Source: the GDPR runbook by David Depman (Dec 2026) and the Confluence "GDPR TS 
 | Type | Task | Task | Task | Task |
 | Product Area | GDPR Compliance | "CPRA Processor Request" = CCPA Compliance; all others GDPR Compliance, including "US Standard Policy Processor Request" (83 of 87 past cases, Salesforce, Dec 2026) | GDPR Compliance | Not decided |
 | Data subject from | Portal `.json` | Portal `.json` | Form fields in the case | Email list in the case |
+| Request type from | Portal `request_kind` | Portal `request_kind` | Always **delete** (HPE's text says "remove if found"; the form's Type of Request is ignored) | Delete ("Contact delete") |
 | Response channel | Okta portal (DataGrail) | Databricks portal (DataGrail) | Reply on the case email | Reply on the case email |
 | Post on the case | Yes | Yes | Yes | **No** |
 | Super Admin runs | One | One | One | One |
