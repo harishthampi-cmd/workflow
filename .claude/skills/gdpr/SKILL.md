@@ -12,7 +12,7 @@ Read these before acting:
 - `references/tracker.md`: the tracker sheet, its columns, statuses and decisions.
 - `references/cloud-run.md`: only when running as the 8:44am scheduled cloud run.
 
-Sources: Confluence "GDPR TS Request Handling Guide" (v4), the GDPR runbook by David Depman (Dec 2026, not in this repo), and the design Harish agreed step by step in Dec 2026.
+**Sources of truth:** the Confluence "GDPR TS Request Handling Guide" (v4) and how the team has actually worked past tickets (Salesforce case history), plus the design Harish agreed step by step in Dec 2026. The GDPR runbook by David Depman (Dec 2026, not in this repo) is reference only: where it differs from the guide or past tickets, the guide and past tickets win (Harish, 2026-12-22).
 
 ## Current rollout phase
 
@@ -139,7 +139,8 @@ The notebook emails one report per Super Admin row from info@people.ai, subject 
 
 1. Search Gmail for those reports; same-subject reports group into one thread, so read every message of every thread (`get_thread`). Count reports against rows saved.
 2. **Match each report line by its Hash.** The report's Hash is SHA-256 of the email (verified on case 00017184's report, 22 Dec 2026: lower-case and as-typed give the same result), the same as the tracker's Email hash (column L). Among tracker rows with that team and Status **Run requested**, the row whose Email hash equals the line's Hash is that line's case. Then cross-check with the mask (same first letter, same domain, mask local part = real length + 1), the team and the type. No row with that hash, more than one, or any cross-check mismatch: Needs decision ("Report didn't match: …").
-3. Outcome: all of Emails, Meetings, Calls = 0 → **No data held**; any above 0 → **Data deleted**. Information requests: Harish decides the response (no data files are sent; profile data with zero activity is always his call: open decision 3).
+3. Outcome: all of Emails, Meetings, Calls = 0 → **No data held**; any above 0 → **Data deleted**.
+   **Red Hat second run.** If a Red Hat report has any count above 0 (the data was deleted on that run), don't answer yet: in the next Batch A, save the same list again as one row in team #200000400 (same emails, same ticket number), tracker Status **Run 2 requested**. This is how the team has always given Red Hat proof the deletion worked (cases 00013932, 00015496, 00016856, 2026). The reply waits for the second report. Second report all zero → Report received, Batch B. Second report still above 0 → Needs decision ("Report didn't match: data remains after the second run"). Information requests: Harish decides the response (no data files are sent; profile data with zero activity is always his call: open decision 3).
 4. Tracker: Status **Report received**, outcome in the Note.
 5. Reassigned case: still match it, but don't answer it. Push: "Report for <case> arrived; case now owned by <name>, forward it."
 6. **No report by the next business day**, an error in the report, or "Error occurred in GDPR" in #eng-alerts-data: case On Hold, top of the push. In the live session check the row is still in Pending GDPR Requests. If the deadline allows, suggest a new row (new Batch A approval). On a second failure, draft a #technical-success post with case number and team only; Harish posts it.
@@ -150,7 +151,7 @@ Re-read the `.json` (400 here is case E) and the case thread first.
 
 - **Okta, Databricks:** fill the DataGrail form (`references/requesters.md`): set the radio explicitly (it can open on the wrong one), Your Email Address, Notes from the template, the declaration. Screenshot it, don't submit.
 - **HPE:** reply on the case email (Reply All) with the template.
-- **Red Hat:** reply with the run's report as an HTML table (`references/requesters.md`).
+- **Red Hat:** reply with the last run's report as an HTML table, using the one-run or two-run body in `references/requesters.md`.
 
 Show one table: case, requester, outcome, screenshot or full reply text. Ask for approval. After approval: submit or send one case at a time, screenshot the confirmation ("Request submitted…") or verify EmailMessage Status 3, Status **Responded** in the tracker. Whether an agent may submit the attestation is open decision 7; until Jesse Chacon confirms, Harish submits portal forms himself.
 
