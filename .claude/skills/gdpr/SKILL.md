@@ -16,7 +16,7 @@ Read these before acting:
 
 ## Current rollout phase
 
-**Phase 2: partial. Temporary, for Harish's test run (2026-12-30).** Batches A and C act after approval; Batch B stays by hand. Change back to "Phase 0: built, not approved" when the test run is done.
+**Phase 0: built, not approved.** Do not run this workflow until Harish says the team has approved it and changes this line. If invoked before then, say so and stop.
 
 Phases once approved (Harish changes this line to move on):
 1. **Dry run:** prepare all three batch tables; act on nothing outside the tracker. Harish does every action by hand. Record what he says he did; QA compares.
